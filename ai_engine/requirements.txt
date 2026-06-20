@@ -1,0 +1,22 @@
+# 体心共育（SomaMind）AI 推理服务 — 行为指纹模块依赖
+
+# 姿态估计与视频 I/O
+opencv-python>=4.9.0
+mediapipe>=0.10.9
+
+# 数值计算与特征工程
+numpy>=1.26.0
+scipy>=1.12.0
+
+# 心理特质映射（有监督模型）
+xgboost>=2.0.0
+scikit-learn>=1.4.0
+
+# 推理服务（可选，与 backend 解耦部署）
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# 类型与工具
+typing-extensions>=4.9.0
