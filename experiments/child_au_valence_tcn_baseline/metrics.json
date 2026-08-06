@@ -1,0 +1,62 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "model": "tiny_tcn_regressor",
+  "level": "sequence_frame",
+  "sequence_count": 50,
+  "frame_count": 821,
+  "group_count": 19,
+  "feature_count": 12,
+  "max_len": 31,
+  "cv": "frozen GroupKFold by sequence prefix from sequence_group_folds_v1.json",
+  "regression": {
+    "mae": 0.17721921680876979,
+    "rmse": 0.2258494869879007,
+    "r2": 0.2586709362703412
+  },
+  "classification_from_regression": {
+    "accuracy": 0.5566382460414129,
+    "balanced_accuracy": 0.5221519802671635,
+    "macro_f1": 0.5151214026698885
+  },
+  "fold_metrics": [
+    {
+      "fold_id": 0,
+      "mae": 0.1771550353809153,
+      "rmse": 0.22275496506833123,
+      "r2": -0.22235914600294593,
+      "frame_count": 187
+    },
+    {
+      "fold_id": 1,
+      "mae": 0.14810908048358132,
+      "rmse": 0.19497834955808777,
+      "r2": 0.19655004498040474,
+      "frame_count": 176
+    },
+    {
+      "fold_id": 2,
+      "mae": 0.22130049957048556,
+      "rmse": 0.2745154666339543,
+      "r2": -2.4878229421903986,
+      "frame_count": 119
+    },
+    {
+      "fold_id": 3,
+      "mae": 0.18960175626706727,
+      "rmse": 0.23916839805883003,
+      "r2": 0.29640493341465335,
+      "frame_count": 189
+    },
+    {
+      "fold_id": 4,
+      "mae": 0.16088189451334378,
+      "rmse": 0.20213803716058426,
+      "r2": 0.40392789047120536,
+      "frame_count": 150
+    }
+  ],
+  "artifacts": {
+    "predictions": "experiments\\child_au_valence_tcn_baseline\\frame_cv_predictions.csv",
+    "metrics": "experiments\\child_au_valence_tcn_baseline\\metrics.json"
+  }
+}

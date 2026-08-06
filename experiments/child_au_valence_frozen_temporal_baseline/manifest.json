@@ -1,0 +1,96 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "created_utc": "2026-08-06T10:22:16.070112+00:00",
+  "status": "frozen_temporal_comparison_anchor",
+  "split": "sequence_group_folds_v1.json; outer GroupKFold by sequence prefix",
+  "frame_count": 821,
+  "sequence_count": 50,
+  "group_count": 19,
+  "models": {
+    "tiny_tcn_regressor": {
+      "task": "regression",
+      "mae": 0.17721921680876979,
+      "rmse": 0.2258494869879007,
+      "r2": 0.2586709362703412,
+      "macro_f1_from_threshold": 0.5151214026698885,
+      "fold2_mae": 0.22130049957048556
+    },
+    "regularized_tcn_huber": {
+      "task": "regression",
+      "mae": 0.17565551887941538,
+      "rmse": 0.22349819887050937,
+      "r2": 0.27402633749167893,
+      "macro_f1_from_threshold": 0.4957798952524035,
+      "fold2_mae": 0.18714745928721205
+    },
+    "tcn_classifier": {
+      "task": "classification",
+      "accuracy": 0.607795371498173,
+      "balanced_accuracy": 0.5639869831431272,
+      "macro_f1": 0.5652414862003526,
+      "fold2_macro_f1": 0.4314218118627389
+    }
+  },
+  "files": [
+    {
+      "path": "data/mvp/public/derived/child_au_valence/sequence_tensors_v1.npz",
+      "size_bytes": 11980,
+      "mtime_utc": "2026-08-06T09:07:52.085048+00:00",
+      "sha256": "f2e73fdf4933b20ccc3e4618dd216f10b46ad285b0aa971113c837b9b3fb4b47"
+    },
+    {
+      "path": "data/mvp/public/derived/child_au_valence/sequence_group_folds_v1.json",
+      "size_bytes": 5769,
+      "mtime_utc": "2026-08-06T09:07:52.102406+00:00",
+      "sha256": "04fa3d86dafda754c682ded7531842b41dc052cda6fe4a59c55a99bed7e5c5b7"
+    },
+    {
+      "path": "experiments/child_au_valence_tcn_baseline/metrics.json",
+      "size_bytes": 1639,
+      "mtime_utc": "2026-08-06T09:24:16.779772+00:00",
+      "sha256": "e7e181c381104f61869a46873b8898d491135397c9185f3cb89c7668cb54de21"
+    },
+    {
+      "path": "experiments/child_au_valence_tcn_baseline/frame_cv_predictions.csv",
+      "size_bytes": 45050,
+      "mtime_utc": "2026-08-06T09:24:16.777249+00:00",
+      "sha256": "9f9f3749e1c8c1aa4c5190fae43ede6e8b6399166abb68f210ce486d95175dd4"
+    },
+    {
+      "path": "experiments/child_au_valence_temporal_variants/metrics.json",
+      "size_bytes": 3342,
+      "mtime_utc": "2026-08-06T09:40:25.549729+00:00",
+      "sha256": "acdb1465be3e9e96c6f7f84c9b400a87903e0e01e724a6f35eace821509eb68c"
+    },
+    {
+      "path": "experiments/child_au_valence_temporal_variants/regularized_tcn_huber_predictions.csv",
+      "size_bytes": 63156,
+      "mtime_utc": "2026-08-06T09:40:25.555784+00:00",
+      "sha256": "2d58163387bda92fa8d463dee8bbce883963007c99fe34d5dea3a73ebe0107b6"
+    },
+    {
+      "path": "experiments/child_au_valence_temporal_variants/tcn_classifier_predictions.csv",
+      "size_bytes": 41976,
+      "mtime_utc": "2026-08-06T09:40:25.560876+00:00",
+      "sha256": "4190cd861eb5a89a783d87e59ac48e66c9327325c4038ab907317ad86bf97b25"
+    },
+    {
+      "path": "ai_engine/scripts/train_child_au_valence_tcn.py",
+      "size_bytes": 11411,
+      "mtime_utc": "2026-08-06T09:19:14.091749+00:00",
+      "sha256": "96fc900f27b51872dfb70912ebc5eddfcdc0502d0aaa38b645bf3293da99cf86"
+    },
+    {
+      "path": "ai_engine/scripts/train_child_au_valence_temporal_variants.py",
+      "size_bytes": 19039,
+      "mtime_utc": "2026-08-06T09:38:06.740104+00:00",
+      "sha256": "b74341d4123f03fde7826649b460e46c5bfc948f8ecc335ad473defd370ed749"
+    }
+  ],
+  "rules": [
+    "Do not overwrite these anchor metrics in follow-up experiments.",
+    "All calibrated experiments must use the same outer folds.",
+    "Outer test folds must never be used for early stopping or calibration.",
+    "Public valence labels remain public-method labels, not SomaMind psychological labels."
+  ]
+}

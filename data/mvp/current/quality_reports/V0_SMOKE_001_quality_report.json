@@ -1,0 +1,47 @@
+{
+  "report_version": "v0.1",
+  "source_report": "experiments/v0_smoke_test/091fce74bf121e4033f08e6afc7c15fa/quality_report.json",
+  "video_id": "V0_SMOKE_001",
+  "session_id": "SE_V0_SMOKE_001",
+  "input_video": "D:/Users/liuch/Downloads/091fce74bf121e4033f08e6afc7c15fa.mp4",
+  "video_metadata": {
+    "exists": true,
+    "size_mb": 4.95,
+    "fps": 29.996341909523228,
+    "frame_count": 533,
+    "duration_sec": 17.769,
+    "width": 1280,
+    "height": 720,
+    "resolution": "1280x720"
+  },
+  "pipeline_result": {
+    "status": "completed",
+    "landmark_frames": 444,
+    "num_landmarks": 33,
+    "model_version": "rule-based-v0.1"
+  },
+  "motion_feature_summary": {
+    "mean_speed": 0.5958166718482971,
+    "peak_speed": 28.580707550048828,
+    "hesitation_index": 0.8650842299445219,
+    "pause_count": 818,
+    "pre_action_jitter": 0.07778347283601761,
+    "mean_pre_action_delay": 0.03693002257336343,
+    "mean_exposure_area": 0.022059185430407524,
+    "peak_exposure_area": 0.0696319192647934,
+    "vulnerable_window_ratio": 0.25
+  },
+  "acceptance": {
+    "smoke_test_only": true,
+    "accepted_for_smoke_test": true,
+    "accepted_for_training": false,
+    "rejection_reasons_for_training": [
+      "duration_at_least_30_sec",
+      "has_subject_id",
+      "has_consent_status",
+      "has_phase_annotations",
+      "has_behavior_annotations",
+      "has_psychological_labels"
+    ]
+  }
+}

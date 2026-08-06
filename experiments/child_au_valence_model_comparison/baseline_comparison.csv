@@ -1,0 +1,15 @@
+level,task,model,primary_metric,primary_value,mae,rmse,r2,accuracy,balanced_accuracy,macro_f1,sample_count,feature_count,cv
+sequence_summary,regression,dummy_mean,mae,0.182097,0.182097,0.232627,-0.149051,,,,50,61,"GroupKFold(n_splits=5, group=sequence prefix)"
+sequence_summary,regression,ridge,mae,0.140351,0.140351,0.172408,0.368845,,,,50,61,"GroupKFold(n_splits=5, group=sequence prefix)"
+sequence_summary,regression,random_forest,mae,0.159107,0.159107,0.193777,0.202695,,,,50,61,"GroupKFold(n_splits=5, group=sequence prefix)"
+sequence_summary,classification,dummy_most_frequent,macro_f1,0.222222,,,,0.500000,0.333333,0.222222,50,61,"GroupKFold(n_splits=5, group=sequence prefix)"
+sequence_summary,classification,logistic_regression,macro_f1,0.524412,,,,0.600000,0.522222,0.524412,50,61,"GroupKFold(n_splits=5, group=sequence prefix)"
+sequence_summary,classification,random_forest,macro_f1,0.406119,,,,0.460000,0.400000,0.406119,50,61,"GroupKFold(n_splits=5, group=sequence prefix)"
+window_w5,regression,dummy_mean,mae,0.240381,0.240381,0.297021,-0.043519,,,,621,72,"GroupKFold(n_splits=5, group=sequence prefix)"
+window_w5,regression,ridge,mae,0.215119,0.215119,0.269643,0.139991,,,,621,72,"GroupKFold(n_splits=5, group=sequence prefix)"
+window_w5,regression,random_forest,mae,0.238012,0.238012,0.288635,0.014576,,,,621,72,"GroupKFold(n_splits=5, group=sequence prefix)"
+window_w5,classification,dummy_most_frequent,macro_f1,0.229035,,,,0.523349,0.333333,0.229035,621,72,"GroupKFold(n_splits=5, group=sequence prefix)"
+window_w5,classification,logistic_regression,macro_f1,0.468713,,,,0.544283,0.482378,0.468713,621,72,"GroupKFold(n_splits=5, group=sequence prefix)"
+window_w5,classification,random_forest,macro_f1,0.463058,,,,0.571659,0.464573,0.463058,621,72,"GroupKFold(n_splits=5, group=sequence prefix)"
+tcn_frame,regression,tiny_tcn_regressor,mae,0.177219,0.177219,0.225849,0.258671,,,,821,12,frozen GroupKFold by sequence prefix from sequence_group_folds_v1.json
+tcn_frame,classification_from_regression,tiny_tcn_regressor,macro_f1,0.515121,,,,0.556638,0.522152,0.515121,821,12,frozen GroupKFold by sequence prefix from sequence_group_folds_v1.json

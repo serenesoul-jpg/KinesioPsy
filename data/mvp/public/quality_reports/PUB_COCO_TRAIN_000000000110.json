@@ -1,0 +1,12 @@
+{
+  "report_version": "public-v0.1",
+  "dataset_id": "PUB_COCO_POSE",
+  "asset_id": "PUB_COCO_TRAIN_000000000110",
+  "source_image_id": 110,
+  "file_name": "000000000110.jpg",
+  "width": 640,
+  "height": 480,
+  "accepted_for_training": false,
+  "accepted_for_smoke_test": true,
+  "notes": "COCO public benchmark asset; not a SomaMind psychological sample."
+}

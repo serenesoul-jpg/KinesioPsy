@@ -1,0 +1,59 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "level": "frame_window",
+  "window_size": 5,
+  "window_step": 1,
+  "window_count": 621,
+  "group_count": 19,
+  "cv": "GroupKFold(n_splits=5, group=sequence prefix)",
+  "feature_count": 72,
+  "target": "frame-level valence at window end",
+  "class_rule": "negative < -0.05, neutral [-0.05, 0.05], positive > 0.05",
+  "class_counts": {
+    "negative": 234,
+    "neutral": 62,
+    "positive": 325
+  },
+  "xgboost_available": false,
+  "best_regression_model": "ridge",
+  "regression": {
+    "dummy_mean": {
+      "mae": 0.24038071059699148,
+      "rmse": 0.29702145372196237,
+      "r2": -0.043519452673744796
+    },
+    "ridge": {
+      "mae": 0.2151188522980158,
+      "rmse": 0.2696428948870745,
+      "r2": 0.1399912442523289
+    },
+    "random_forest": {
+      "mae": 0.23801175567383495,
+      "rmse": 0.2886350528670469,
+      "r2": 0.014576181968274482
+    }
+  },
+  "classification": {
+    "dummy_most_frequent": {
+      "accuracy": 0.5233494363929146,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.22903453136011276
+    },
+    "logistic_regression": {
+      "accuracy": 0.5442834138486312,
+      "balanced_accuracy": 0.48237845786232886,
+      "macro_f1": 0.46871281736620746
+    },
+    "random_forest": {
+      "accuracy": 0.571658615136876,
+      "balanced_accuracy": 0.46457310908923805,
+      "macro_f1": 0.46305810273022097
+    }
+  },
+  "artifacts": {
+    "regression_predictions": "experiments\\child_au_valence_window_baseline\\regression_cv_predictions.csv",
+    "classification_predictions": "experiments\\child_au_valence_window_baseline\\classification_cv_predictions.csv",
+    "feature_importance": "experiments\\child_au_valence_window_baseline\\feature_importance.csv",
+    "final_regression_model": "experiments\\child_au_valence_window_baseline\\final_regression_model.joblib"
+  }
+}

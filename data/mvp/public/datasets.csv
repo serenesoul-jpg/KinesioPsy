@@ -1,0 +1,9 @@
+dataset_id,dataset_name,version,modality,age_scope,primary_task,access_status,license_status,source_url,usage_scope,notes
+PUB_COCO_POSE,COCO Keypoints,2017,image_pose,unknown,pose_estimation,public,verify,https://cocodataset.org/,pose_baseline,not_for_psychology
+PUB_EMOREACT,EmoReact,public_release,child_video,4-14,emotion_temporal_multimodal,eula_form_required,verified_eula_research_only,https://github.com/bnojavan/EmoReact/,child_video_baseline,not_for_psychology_user_submission_required
+PUB_POSETRACK,PoseTrack,2018,video_pose_tracking,unknown,multi_person_tracking,review_required,CC_BY_NC_4_0,https://paperswithcode.com/dataset/posetrack,tracking_baseline,verify_current_terms
+PUB_DISFA,DISFA,research_release,face_video_au,adult_research,action_unit_detection,application_required,research_only,http://mohammadmahoor.com/disfa/,face_au_baseline,not_for_psychology
+PUB_BP4D_PLUS,BP4D+,research_release,multimodal_face,adult_research,au_multimodal_analysis,application_required,research_only,https://cove.thecvf.com/datasets/523,face_multimodal_baseline,large_dataset
+PUB_CHILD_AU_VALENCE,Children's AU Valence Time Series,1,face_au_timeseries,child,au_valence_timeseries,public,CC_BY_4_0,https://data.mendeley.com/datasets/3fgwr2bwc9/1,child_face_timeseries_baseline,preferred_emoreact_replacement_not_for_psychology
+PUB_CAER,CAER_CAER_S,public_release,video_image_emotion,adult_mixed,face_context_emotion,public_research,verify_research_terms,https://caer-dataset.github.io/,face_context_fusion_baseline,not_child_specific_not_for_psychology
+PUB_FER2013,FER2013,kaggle_release,face_image_emotion,unknown,face_expression_classification,mirror_review_required,verify_before_download,https://www.kaggle.com/datasets/pankaj4321/fer-2013-facial-expression-dataset,face_classifier_smoke_test,low_resolution_not_child_specific

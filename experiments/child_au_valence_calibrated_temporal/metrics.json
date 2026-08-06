@@ -1,0 +1,239 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "protocol": "outer frozen GroupKFold; inner group-disjoint validation for early stopping and calibration",
+  "sequence_count": 50,
+  "frame_count": 821,
+  "group_count": 19,
+  "feature_count": 12,
+  "fold_splits": [
+    {
+      "fold_id": 0,
+      "outer_test_groups": [
+        "E03",
+        "E05",
+        "E13",
+        "E18"
+      ],
+      "inner_val_groups": [
+        "E02",
+        "E07",
+        "E15"
+      ],
+      "inner_train_sequence_count": 30,
+      "inner_val_sequence_count": 9,
+      "outer_test_sequence_count": 11
+    },
+    {
+      "fold_id": 1,
+      "outer_test_groups": [
+        "E02",
+        "E10",
+        "E17",
+        "E19"
+      ],
+      "inner_val_groups": [
+        "E07",
+        "E13",
+        "E03"
+      ],
+      "inner_train_sequence_count": 31,
+      "inner_val_sequence_count": 9,
+      "outer_test_sequence_count": 10
+    },
+    {
+      "fold_id": 2,
+      "outer_test_groups": [
+        "E01",
+        "E09",
+        "E16"
+      ],
+      "inner_val_groups": [
+        "E02",
+        "E07",
+        "E13"
+      ],
+      "inner_train_sequence_count": 32,
+      "inner_val_sequence_count": 9,
+      "outer_test_sequence_count": 9
+    },
+    {
+      "fold_id": 3,
+      "outer_test_groups": [
+        "E07",
+        "E08",
+        "E12",
+        "E15"
+      ],
+      "inner_val_groups": [
+        "E02",
+        "E13",
+        "E03"
+      ],
+      "inner_train_sequence_count": 31,
+      "inner_val_sequence_count": 9,
+      "outer_test_sequence_count": 10
+    },
+    {
+      "fold_id": 4,
+      "outer_test_groups": [
+        "E04",
+        "E06",
+        "E11",
+        "E14"
+      ],
+      "inner_val_groups": [
+        "E02",
+        "E07",
+        "E13"
+      ],
+      "inner_train_sequence_count": 31,
+      "inner_val_sequence_count": 9,
+      "outer_test_sequence_count": 10
+    }
+  ],
+  "models": {
+    "inner_validated_calibrated_tcn_huber": {
+      "task": "regression",
+      "regression": {
+        "mae": 0.1867098246041413,
+        "rmse": 0.23650141746401784,
+        "r2": 0.18709404291382237,
+        "accuracy_from_threshold": 0.4445797807551766,
+        "balanced_accuracy_from_threshold": 0.43197653730453234,
+        "macro_f1_from_threshold": 0.40382819794584507
+      },
+      "fold_metrics": [
+        {
+          "fold_id": 0,
+          "mae": 0.15362063636363638,
+          "rmse": 0.1851398121420818,
+          "r2": 0.15560884785273021,
+          "frame_count": 187,
+          "calibration_scale": 0.7030232209590038,
+          "calibration_intercept": -0.05348311838825777,
+          "inner_val_mse": 0.03942915052175522
+        },
+        {
+          "fold_id": 1,
+          "mae": 0.17587338068181818,
+          "rmse": 0.2091145487138324,
+          "r2": 0.0758239329223439,
+          "frame_count": 176,
+          "calibration_scale": 0.9900968976485296,
+          "calibration_intercept": -0.026878659113846758,
+          "inner_val_mse": 0.05091546103358269
+        },
+        {
+          "fold_id": 2,
+          "mae": 0.1985585546218488,
+          "rmse": 0.25938462580072386,
+          "r2": -2.1139337755325487,
+          "frame_count": 119,
+          "calibration_scale": 0.8176971845844955,
+          "calibration_intercept": -0.019443228600301957,
+          "inner_val_mse": 0.052339814603328705
+        },
+        {
+          "fold_id": 3,
+          "mae": 0.22960021164021166,
+          "rmse": 0.2849613882121558,
+          "r2": 0.0011800511966991722,
+          "frame_count": 189,
+          "calibration_scale": 0.544493606043421,
+          "calibration_intercept": -0.017974276207954956,
+          "inner_val_mse": 0.0410735197365284
+        },
+        {
+          "fold_id": 4,
+          "mae": 0.17723389333333334,
+          "rmse": 0.23750310413541967,
+          "r2": 0.17711095370188923,
+          "frame_count": 150,
+          "calibration_scale": 1.1566721706072,
+          "calibration_intercept": 0.03913199435067643,
+          "inner_val_mse": 0.049781639128923416
+        }
+      ]
+    },
+    "inner_validated_calibrated_tcn_classifier": {
+      "task": "classification",
+      "classification": {
+        "accuracy": 0.5809987819732034,
+        "balanced_accuracy": 0.5506237822221808,
+        "macro_f1": 0.5624110383443247
+      },
+      "fold_metrics": [
+        {
+          "fold_id": 0,
+          "accuracy": 0.4919786096256685,
+          "balanced_accuracy": 0.4908195563626275,
+          "macro_f1": 0.4822534230417486,
+          "frame_count": 187,
+          "temperature": 0.6,
+          "logit_bias": [
+            -0.6,
+            -0.3,
+            -0.6
+          ],
+          "inner_val_macro_f1": 0.49588705286305523
+        },
+        {
+          "fold_id": 1,
+          "accuracy": 0.6420454545454546,
+          "balanced_accuracy": 0.5448157718997706,
+          "macro_f1": 0.5465497076023392,
+          "frame_count": 176,
+          "temperature": 2.5,
+          "logit_bias": [
+            0.3,
+            -0.6,
+            0.3
+          ],
+          "inner_val_macro_f1": 0.6304494107901709
+        },
+        {
+          "fold_id": 2,
+          "accuracy": 0.5042016806722689,
+          "balanced_accuracy": 0.4988342351514237,
+          "macro_f1": 0.5064444835611884,
+          "frame_count": 119,
+          "temperature": 0.8,
+          "logit_bias": [
+            0.6,
+            -0.6,
+            -0.6
+          ],
+          "inner_val_macro_f1": 0.5536883674564833
+        },
+        {
+          "fold_id": 3,
+          "accuracy": 0.6455026455026455,
+          "balanced_accuracy": 0.6878149309183792,
+          "macro_f1": 0.6280836075752524,
+          "frame_count": 189,
+          "temperature": 1.0,
+          "logit_bias": [
+            0.0,
+            -0.6,
+            0.0
+          ],
+          "inner_val_macro_f1": 0.4984083293215907
+        },
+        {
+          "fold_id": 4,
+          "accuracy": 0.6,
+          "balanced_accuracy": 0.5927399548089204,
+          "macro_f1": 0.5205575306133965,
+          "frame_count": 150,
+          "temperature": 0.6,
+          "logit_bias": [
+            0.6,
+            -0.6,
+            0.0
+          ],
+          "inner_val_macro_f1": 0.5620222242603438
+        }
+      ]
+    }
+  }
+}

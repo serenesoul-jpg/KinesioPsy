@@ -1,0 +1,56 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "sample_count": 50,
+  "group_count": 19,
+  "cv": "GroupKFold(n_splits=5, group=sequence prefix)",
+  "feature_count": 61,
+  "target": "sequence-level valence_mean",
+  "class_rule": "negative < -0.05, neutral [-0.05, 0.05], positive > 0.05",
+  "class_counts": {
+    "negative": 15,
+    "neutral": 10,
+    "positive": 25
+  },
+  "xgboost_available": false,
+  "best_regression_model": "ridge",
+  "regression": {
+    "dummy_mean": {
+      "mae": 0.18209692798123825,
+      "rmse": 0.23262670802809327,
+      "r2": -0.14905089428316898
+    },
+    "ridge": {
+      "mae": 0.14035064439231043,
+      "rmse": 0.17240822538851852,
+      "r2": 0.36884492508101874
+    },
+    "random_forest": {
+      "mae": 0.1591069571414162,
+      "rmse": 0.19377701586104065,
+      "r2": 0.20269471586525123
+    }
+  },
+  "classification": {
+    "dummy_most_frequent": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.2222222222222222
+    },
+    "logistic_regression": {
+      "accuracy": 0.6,
+      "balanced_accuracy": 0.5222222222222223,
+      "macro_f1": 0.5244118332168647
+    },
+    "random_forest": {
+      "accuracy": 0.46,
+      "balanced_accuracy": 0.4000000000000001,
+      "macro_f1": 0.40611916264090175
+    }
+  },
+  "artifacts": {
+    "regression_predictions": "experiments\\child_au_valence_baseline\\regression_cv_predictions.csv",
+    "classification_predictions": "experiments\\child_au_valence_baseline\\classification_cv_predictions.csv",
+    "feature_importance": "experiments\\child_au_valence_baseline\\feature_importance.csv",
+    "final_regression_model": "experiments\\child_au_valence_baseline\\final_regression_model.joblib"
+  }
+}

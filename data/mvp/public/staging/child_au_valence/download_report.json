@@ -1,0 +1,12 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "source": "https://data.mendeley.com/datasets/3fgwr2bwc9/1",
+  "license": "CC BY 4.0",
+  "folders": {
+    "AUs": 50,
+    "Valences": 50
+  },
+  "paired_sequences": 50,
+  "missing_aus": [],
+  "missing_valences": []
+}

@@ -1,0 +1,9 @@
+dataset_id,priority,access_status,license_status,download_status,source_url,next_action,notes
+PUB_COCO_POSE,1,public,verify,subset_downloaded,http://images.cocodataset.org/train2017/000000000110.jpg,expand_subset_or_parse_more_images,5-image COCO subset ingested
+PUB_CHILD_AU_VALENCE,2,public,CC_BY_4_0,downloaded_and_featured,https://data.mendeley.com/datasets/3fgwr2bwc9/1,train_baseline_valence_classifier,50 paired AU/Valence CSV sequences downloaded; sequence summary features generated
+PUB_CAER,3,public_research,verify_research_terms,review_before_download,https://caer-dataset.github.io/,confirm_terms_then_download_subset,face context fusion baseline not child-specific
+PUB_FER2013,4,mirror_review_required,verify_before_download,review_before_download,https://www.kaggle.com/datasets/pankaj4321/fer-2013-facial-expression-dataset,verify_selected_mirror_license_then_download,smoke test only
+PUB_EMOREACT,5,eula_form_required,verified_eula_research_only,blocked_until_user_submission,https://github.com/bnojavan/EmoReact/,submit_official_eula_form_with_affiliated_email,post-approval child video enhancement
+PUB_POSETRACK,6,review_required,CC_BY_NC_4_0,verify_terms,https://paperswithcode.com/dataset/posetrack,confirm_terms_before_download,multi-person tracking baseline
+PUB_DISFA,7,application_required,research_only,application_required,http://mohammadmahoor.com/disfa/,submit_access_request,face AU baseline
+PUB_BP4D_PLUS,8,application_required,research_only,application_required,https://cove.thecvf.com/datasets/523,submit_access_request,larger face AU baseline

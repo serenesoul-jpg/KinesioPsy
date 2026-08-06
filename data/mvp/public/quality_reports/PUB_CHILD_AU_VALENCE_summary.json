@@ -1,0 +1,8 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "sequence_count": 50,
+  "feature_path": "derived/child_au_valence/sequence_summary_v1.csv",
+  "frame_count_min": 6,
+  "frame_count_max": 31,
+  "frame_count_mean": 16.42
+}

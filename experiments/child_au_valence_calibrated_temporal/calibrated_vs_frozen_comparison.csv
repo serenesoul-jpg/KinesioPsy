@@ -1,0 +1,6 @@
+model,family,task,mae,macro_f1,fold2_mae,fold2_macro_f1,decision
+tiny_tcn_regressor,frozen_anchor,regression,0.17721921680876979,0.5151214026698885,0.22130049957048556,,kept as original reference
+regularized_tcn_huber,frozen_anchor,regression,0.17565551887941538,0.4957798952524035,0.18714745928721205,,best frozen regression candidate
+tcn_classifier,frozen_anchor,classification,,0.5652414862003526,,0.4314218118627389,best frozen overall classifier
+inner_validated_calibrated_tcn_huber,calibrated_experiment,regression,0.1867098246041413,0.40382819794584507,0.1985585546218488,,reject as regression replacement; calibration worsened MAE
+inner_validated_calibrated_tcn_classifier,calibrated_experiment,classification,,0.5624110383443247,,0.5064444835611884,promising for Fold 2 robustness; overall slightly below frozen classifier

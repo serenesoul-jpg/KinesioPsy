@@ -1,0 +1,62 @@
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and local dependency folders
+.venv/
+venv/
+env/
+ai_engine/.venv/
+node_modules/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+*.local
+
+# OS/editor/app local state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.obsidian/
+.agents/
+.codex/
+
+# Raw datasets, videos, and redistributed third-party data
+data/mvp/public/raw/
+data/mvp/current/raw/
+data/mvp/current/videos_raw/
+data/mvp/current/**/*.mp4
+data/mvp/current/**/*.mov
+data/mvp/current/**/*.avi
+
+# Paper PDFs, extracted text, and external repository mirrors
+Document/.tmp_pdf_extracts/
+Document/paper/*.pdf
+Document/paper/**/*.pdf
+Document/paper/repos/
+
+# Model weights and large binary model artifacts
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.tar
+*.tar.gz
+
+# Lightweight experiment CSV/JSON/Markdown artifacts are intentionally trackable.
+

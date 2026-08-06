@@ -1,0 +1,9 @@
+dataset_id,license_status,commercial_use,redistribution,derived_features,raw_data_storage,reviewed_by,review_date,notes
+PUB_COCO_POSE,verify,unknown,unknown,allowed_until_checked,local_only,,,,
+PUB_EMOREACT,verified_eula_research_only,no,no,after_approval_only,local_only,Codex,2026-08-06,official EULA form confirmed; user/institution must submit; no raw redistribution
+PUB_POSETRACK,CC_BY_NC_4_0,no,no,to_be_checked,local_only,,,,
+PUB_DISFA,research_only,no,no,to_be_checked,local_only,,,,
+PUB_BP4D_PLUS,research_only,no,no,to_be_checked,local_only,,,,
+PUB_CHILD_AU_VALENCE,CC_BY_4_0,yes_with_attribution,yes_with_attribution,yes_with_attribution,local_only,Codex,2026-08-06,Mendeley Data version 1 DOI 10.17632/3fgwr2bwc9.1; preferred EmoReact replacement
+PUB_CAER,verify_research_terms,no_until_verified,no,after_review_only,local_only,Codex,2026-08-06,official page indicates research use; original video copyrights remain with owners
+PUB_FER2013,verify_before_download,unknown,unknown,to_be_checked,local_only,Codex,2026-08-06,license varies by mirror; use only after selected source review

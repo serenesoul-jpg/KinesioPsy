@@ -1,0 +1,104 @@
+{
+  "report_version": "v0.1",
+  "generated_at": "2026-08-06T03:48:06.971404+00:00",
+  "project_root": "D:\\Users\\liuch\\Desktop\\2026暑\\KinesioPsy",
+  "input_video": "D:\\Users\\liuch\\Downloads\\091fce74bf121e4033f08e6afc7c15fa.mp4",
+  "dependency_status": {
+    "python": "C:\\Users\\liuch\\.codex\\visualizations\\2026\\08\\05\\019fd238-6ebf-7641-a437-a300fed72cf3\\somamind_ai_venv\\Scripts\\python.exe",
+    "numpy": true,
+    "opencv_python_cv2": true,
+    "mediapipe": true,
+    "xgboost": false,
+    "sklearn": false
+  },
+  "video_metadata": {
+    "path": "D:\\Users\\liuch\\Downloads\\091fce74bf121e4033f08e6afc7c15fa.mp4",
+    "exists": true,
+    "size_bytes": 5190328,
+    "size_mb": 4.95,
+    "opencv_opened": true,
+    "metadata_reader": "opencv",
+    "fps": 29.996341909523228,
+    "frame_count": 533,
+    "duration_sec": 17.769,
+    "width": 1280,
+    "height": 720,
+    "resolution": "1280x720"
+  },
+  "pipeline_result": {
+    "attempted": true,
+    "status": "completed",
+    "missing_dependencies": [],
+    "landmark_frames": 444,
+    "num_landmarks": 33,
+    "duration_sec": 17.768833333333333,
+    "motion_features": {
+      "velocity": {
+        "mean_speed": 0.5958166718482971,
+        "peak_speed": 28.580707550048828
+      },
+      "hesitation": {
+        "hesitation_index": 0.8650842299445219,
+        "pause_count": 818,
+        "pre_action_jitter": 0.07778347283601761,
+        "mean_pre_action_delay": 0.03693002257336343
+      },
+      "exposure": {
+        "mean_exposure_area": 0.022059185430407524,
+        "peak_exposure_area": 0.0696319192647934,
+        "vulnerable_window_ratio": 0.25
+      },
+      "metadata": {
+        "fps": 25.0,
+        "num_frames": 444
+      }
+    },
+    "psychological_scores": {
+      "anxiety_level": 86.50842299445219,
+      "impulse_control": 100.0,
+      "frustration_tolerance": 95.5881629139185,
+      "confidence": {
+        "anxiety_level": 0.6404747310166434,
+        "impulse_control": 0.65,
+        "frustration_tolerance": 0.65
+      },
+      "needs_manual_review": false,
+      "model_version": "rule-based-v0.1"
+    },
+    "metadata": {
+      "video_path": "D:\\Users\\liuch\\Downloads\\091fce74bf121e4033f08e6afc7c15fa.mp4",
+      "num_frames": 444,
+      "model_version": "rule-based-v0.1"
+    }
+  },
+  "acceptance": {
+    "smoke_test_only": true,
+    "accepted_for_smoke_test": true,
+    "accepted_for_training": false,
+    "smoke_checks": {
+      "video_exists": true,
+      "video_openable": true,
+      "duration_at_least_10_sec": true,
+      "pipeline_completed": true
+    },
+    "training_checks": {
+      "duration_at_least_30_sec": false,
+      "fps_at_least_25": true,
+      "resolution_at_least_720p": true,
+      "has_subject_id": false,
+      "has_consent_status": false,
+      "has_phase_annotations": false,
+      "has_behavior_annotations": false,
+      "has_psychological_labels": false,
+      "pipeline_completed": true
+    },
+    "rejection_reasons_for_training": [
+      "duration_at_least_30_sec",
+      "has_subject_id",
+      "has_consent_status",
+      "has_phase_annotations",
+      "has_behavior_annotations",
+      "has_psychological_labels"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "dataset_id": "PUB_CHILD_AU_VALENCE",
+  "sequence_count": 50,
+  "max_len": 31,
+  "feature_count": 12,
+  "frame_count_total": 821,
+  "frame_count_min": 6,
+  "frame_count_max": 31,
+  "frame_count_mean": 16.42,
+  "group_count": 19,
+  "tensor_path": "data/mvp/public/derived/child_au_valence/sequence_tensors_v1.npz",
+  "split_path": "data/mvp/public/derived/child_au_valence/sequence_group_folds_v1.json"
+}

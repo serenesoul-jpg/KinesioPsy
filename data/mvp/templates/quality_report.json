@@ -1,0 +1,15 @@
+{
+  "video_id": "V001",
+  "duration_sec": 0.0,
+  "fps": 0.0,
+  "resolution": "0x0",
+  "pose_valid_frame_ratio": 0.0,
+  "mean_visibility": 0.0,
+  "occlusion_ratio": 0.0,
+  "face_valid_frame_ratio": 0.0,
+  "camera_motion_level": "unknown",
+  "accepted_for_training": false,
+  "accepted_for_smoke_test": false,
+  "reasons": []
+}
+
