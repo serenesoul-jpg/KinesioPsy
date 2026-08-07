@@ -1,0 +1,28 @@
+{
+  "dataset_id": "SOMAMIND_CURRENT_MVP",
+  "status": "passed_with_warnings",
+  "table_counts": {
+    "subjects.csv": 0,
+    "sessions.csv": 1,
+    "videos.csv": 1,
+    "phase_annotations.csv": 0,
+    "behavior_annotations.csv": 0,
+    "scale_scores.csv": 0,
+    "expert_ratings.csv": 0
+  },
+  "video_count": 1,
+  "subject_count": 0,
+  "session_count": 1,
+  "train_eligible_video_count": 0,
+  "smoke_test_only_video_count": 1,
+  "blocked_video_count": 0,
+  "errors": [],
+  "warnings": [
+    "No split column found yet; subject-level leakage check will become active once split/dataset_split is added.",
+    "No train-eligible SomaMind samples yet; current dataset can validate pipeline only."
+  ],
+  "artifacts": {
+    "eligibility_csv": "data/mvp/current/quality_reports/train_eligibility_report.csv",
+    "markdown_report": "Document/SomaMind_Current_Dataset_Validation_Report.md"
+  }
+}

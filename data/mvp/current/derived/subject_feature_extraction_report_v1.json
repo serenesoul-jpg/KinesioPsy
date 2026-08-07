@@ -1,0 +1,30 @@
+{
+  "dataset_id": "SOMAMIND_CURRENT_MVP",
+  "feature_version": "subject_features_v1",
+  "generated_at": "2026-08-07T01:36:01.580112+00:00",
+  "eligibility_path": "data/mvp/current/quality_reports/train_eligibility_report.csv",
+  "video_count": 1,
+  "eligibility_count": 1,
+  "train_eligible_video_count": 0,
+  "processed_video_count": 0,
+  "failed_video_count": 0,
+  "skipped_video_count": 1,
+  "subject_feature_count": 0,
+  "dependency_status": {
+    "numpy": false,
+    "cv2": false,
+    "mediapipe": false
+  },
+  "errors": [],
+  "artifacts": {
+    "subject_features": "data/mvp/current/derived/subject_features_v1.csv",
+    "video_motion_features": "data/mvp/current/derived/video_motion_features_v1.csv",
+    "skipped": "data/mvp/current/derived/feature_extraction_skipped_v1.csv",
+    "markdown_report": "Document/SomaMind_Subject_Feature_Extraction_Report.md"
+  },
+  "notes": [
+    "Only train_eligible=true videos are processed.",
+    "Smoke-test-only videos are skipped and never used for subject-level training.",
+    "Empty feature tables are valid while no SomaMind train-eligible samples exist."
+  ]
+}

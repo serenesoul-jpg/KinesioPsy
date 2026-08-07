@@ -228,3 +228,66 @@ SomaMind（体心共育）通过剑术、武术等对抗场景中的自然身体
 - 分类结论：`inner_validated_calibrated_tcn_classifier` 总体 Macro F1 0.5624，略低于 frozen `tcn_classifier` 的 0.5652；但 Fold 2 Macro F1 从 0.4314 提升到 0.5064，可保留为 Fold 2 鲁棒性实验候选
 - 当前推荐状态：回归候选继续使用 frozen `regularized_tcn_huber`；总体分类候选继续使用 frozen `tcn_classifier`；Fold 2 鲁棒性候选保留 calibrated classifier
 - 下一步建议：做更温和的 group-aware classifier calibration 或受全局稳定性约束的 class-bias/threshold 搜索，不再尝试当前形式的回归仿射校准
+
+## SomaMind 自有数据 MVP 下一阶段计划
+
+- 阶段切换：公开数据实验已作为方法验证基线冻结，下一阶段转入 SomaMind 自有数据 MVP 建设
+- 新计划文档：`Document/SomaMind_Own_Data_MVP_Next_Phase_Plan.md`
+- 核心目标：建设第一批可进入训练的 SomaMind 自有 subject-level 数据集，并训练第一个 subject-level baseline
+- 数据要求：每个训练样本必须具备 `subject_id`、`session_id`、视频记录、任务阶段、行为标注、心理量表或专家评分、质量报告
+- 划分原则：所有训练/验证/测试必须按 `subject_id` 分组，禁止按视频片段随机拆分
+- 公开数据边界：公开 AU/Valence 与 emotion 标签只作为方法验证，不进入 SomaMind 心理量表或专家评分字段
+- 推荐模型路线：第一版自有数据 baseline 使用 Logistic Regression、Ridge/ElasticNet、Random Forest 等小样本友好模型，优先可解释和防泄漏
+- 建议新增脚本：`ai_engine/scripts/validate_somamind_current_dataset.py`, `ai_engine/scripts/extract_somamind_subject_features.py`, `ai_engine/scripts/train_somamind_subject_baseline.py`
+- 下一步优先执行：增强自有数据校验脚本，覆盖跨表一致性、标签完整性、质量报告完整性和 subject-level split 泄漏检查
+
+## SomaMind current dataset validation 状态
+
+- 已新增增强版自有数据校验脚本：`ai_engine/scripts/validate_somamind_current_dataset.py`
+- 已生成校验报告：`Document/SomaMind_Current_Dataset_Validation_Report.md`
+- JSON 报告：`data/mvp/current/quality_reports/current_dataset_validation_report.json`
+- 训练资格表：`data/mvp/current/quality_reports/train_eligibility_report.csv`
+- 当前校验状态：`passed_with_warnings`
+- 当前数据状态：0 个 subject、1 个 session、1 个 video，视频 `V0_SMOKE_001` 为 `smoke_test_only`
+- 当前可训练视频数：0
+- 当前警告：尚无 split/dataset_split 字段；尚无可训练 SomaMind 自有样本
+- 当前 smoke-only 样本不可训练原因：缺 subject_id、缺阶段标注、缺行为标注、缺心理标签、训练质量报告未接受
+- 下一步建议：先补第一批自有 subject/session/video/phase/behavior/label/quality 数据，或先实现 `extract_somamind_subject_features.py` 的空数据保护与 smoke-only 跳过逻辑
+
+## SomaMind subject feature extraction 状态
+
+- 已新增自有 subject-level 特征提取脚本：`ai_engine/scripts/extract_somamind_subject_features.py`
+- 脚本读取训练资格表：`data/mvp/current/quality_reports/train_eligibility_report.csv`
+- 脚本只处理 `train_eligible=true` 视频，并安全跳过 `smoke_test_only` 或不可训练样本
+- 已生成 subject 特征表：`data/mvp/current/derived/subject_features_v1.csv`
+- 已生成 video motion 特征表：`data/mvp/current/derived/video_motion_features_v1.csv`
+- 已生成跳过样本表：`data/mvp/current/derived/feature_extraction_skipped_v1.csv`
+- 已生成 JSON 报告：`data/mvp/current/derived/subject_feature_extraction_report_v1.json`
+- 已生成 Markdown 报告：`Document/SomaMind_Subject_Feature_Extraction_Report.md`
+- 当前运行结果：processed videos 0，skipped videos 1，subject feature rows 0
+- 当前 smoke-only 视频 `V0_SMOKE_001` 已被正确跳过，不会进入 subject-level baseline
+- 当前默认 Python 环境缺少 `numpy/cv2/mediapipe`，但在 0 个可训练视频场景下不影响脚本通过；后续有可训练视频时应使用已有 ASCII venv 或项目标准环境运行
+- 下一步建议：实现 `train_somamind_subject_baseline.py` 的空数据保护，或补第一批自有可训练样本后再提取真实 subject features
+
+## SomaMind subject-level baseline 训练端状态
+
+- 已实现训练脚本：`ai_engine/scripts/train_somamind_subject_baseline.py`
+- 已建立 baseline 输出目录：`experiments/somamind_subject_baseline/`
+- 已生成训练清单：`experiments/somamind_subject_baseline/training_manifest.json`
+- 已生成指标文件：`experiments/somamind_subject_baseline/metrics.json`
+- 已生成空预测表：`experiments/somamind_subject_baseline/cv_predictions.csv`
+- 已生成空特征重要性表：`experiments/somamind_subject_baseline/feature_importance.csv`
+- 已生成报告：`Document/SomaMind_Subject_Level_Baseline_Report.md`
+- 当前训练状态：`not_enough_data`
+- 当前 trainable subject 数：0
+- 当前阻塞原因：无 subject_features、无 subject_id、无 SomaMind 心理标签、无 trainable target、无 numeric features、少于 2 个 labeled subjects
+- 固定验收条件：至少 1 行 subject features、至少 1 个 subject_id、至少 1 个自有心理标签源、至少 1 个 numeric feature、至少 2 个 labeled subjects 做 sanity split，建议 10-15+ 个 subjects 再称为正式 baseline
+- 下一步建议：先补第一批自有 subject/session/video/phase/behavior/label/quality 数据，再重新运行此脚本形成真正的 subject-level baseline
+
+## 当前开发进度与后续开发指南
+
+- 已新增面向用户的进度文档：`Document/当前开发进度.md`
+- 已新增面向服务器 Agent 的运行指南：`Document/后续开发指南.md`
+- 当前结论：公开数据方法验证已完成，SomaMind 自有 subject-level baseline 仍处于空数据保护状态，缺第一批真实可训练 subject
+- 给用户的建议：优先补真实 subject/session/video/phase/behavior/label/quality 数据，而不是继续扩公开公开数据模型
+- 给服务器 Agent 的建议：按 `validate_somamind_current_dataset.py -> extract_somamind_subject_features.py -> train_somamind_subject_baseline.py` 的顺序执行，先保证数据门禁通过，再谈训练

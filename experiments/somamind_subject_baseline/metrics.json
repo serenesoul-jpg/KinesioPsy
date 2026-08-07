@@ -1,0 +1,16 @@
+{
+  "dataset_id": "SOMAMIND_CURRENT_MVP",
+  "status": "not_enough_data",
+  "reason": "minimum training gates not satisfied",
+  "blocking_reasons": [
+    "has_subject_features",
+    "has_subject_id",
+    "has_psychological_labels",
+    "has_trainable_target",
+    "has_numeric_features",
+    "min_2_subjects_for_sanity_split"
+  ],
+  "trainable_subject_count": 0,
+  "regression": {},
+  "classification": {}
+}

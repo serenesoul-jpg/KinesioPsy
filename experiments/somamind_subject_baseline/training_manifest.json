@@ -1,0 +1,48 @@
+{
+  "dataset_id": "SOMAMIND_CURRENT_MVP",
+  "created_at": "2026-08-07T01:36:01.690490+00:00",
+  "status": "not_enough_data",
+  "feature_path": "data/mvp/current/derived/subject_features_v1.csv",
+  "scale_scores_path": "data/mvp/current/scale_scores.csv",
+  "expert_ratings_path": "data/mvp/current/expert_ratings.csv",
+  "eligibility_path": "data/mvp/current/quality_reports/train_eligibility_report.csv",
+  "feature_row_count": 0,
+  "feature_count": 0,
+  "feature_names": [],
+  "scale_label_row_count": 0,
+  "expert_rating_row_count": 0,
+  "eligibility_row_count": 1,
+  "acceptance": {
+    "checks": {
+      "has_subject_features": false,
+      "has_subject_id": false,
+      "has_psychological_labels": false,
+      "has_trainable_target": false,
+      "has_numeric_features": false,
+      "min_2_subjects_for_sanity_split": false,
+      "recommended_10_subjects_for_baseline": false,
+      "formal_15_subjects_for_reportable_baseline": false
+    },
+    "blocking_reasons": [
+      "has_subject_features",
+      "has_subject_id",
+      "has_psychological_labels",
+      "has_trainable_target",
+      "has_numeric_features",
+      "min_2_subjects_for_sanity_split"
+    ],
+    "status": "not_enough_data",
+    "feature_subject_count": 0,
+    "label_subject_count": 0,
+    "trainable_subject_count": 0
+  },
+  "target_priority": [
+    "scale_scores.anxiety_score",
+    "expert_ratings.anxiety_level",
+    "scale_scores.impulse_control_score",
+    "expert_ratings.impulse_control",
+    "scale_scores.frustration_tolerance_score",
+    "expert_ratings.frustration_tolerance"
+  ],
+  "selected_target": null
+}
